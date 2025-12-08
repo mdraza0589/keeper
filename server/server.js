@@ -4,6 +4,8 @@ import connectDB from "./db.js";
 import express from "express";
 
 import productRoutes from "./Rotues/product-router.js";
+import userRoutes from "./Rotues/user-routes.js";
+import { auth } from "./Middleware/auth.js";
 
 dotenv.config();
 
@@ -13,7 +15,8 @@ app.use(cors());
 app.use(express.json());
 
 connectDB();
-app.use("/api/products", productRoutes);
+app.use("/api/products", auth, productRoutes);
+app.use("/api/user", userRoutes);
 
 const PORT = process.env.PORT || 5000;
 

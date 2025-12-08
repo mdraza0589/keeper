@@ -6,6 +6,7 @@ import {
     updateProduct,
     deleteProduct,
 } from "../Controller/Product-controller.js";
+import { auth } from "../Middleware/auth.js";
 
 const router = express.Router();
 

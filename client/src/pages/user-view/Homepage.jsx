@@ -19,7 +19,7 @@ const Homepage = () => {
     }
   }, [products]);
 
-  
+
   return (
     <div className="bg-gray-50">
       <Header />
